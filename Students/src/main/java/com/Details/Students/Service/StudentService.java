@@ -12,5 +12,10 @@ public interface StudentService {
     List<StudentEntity> getAllStudents();
     StudentEntity updateStudent(Long id, StudentDto dto);
     void deleteStudent(Long id);
+    //add get by id method
+    StudentEntity getStudentById(Long id);
+    //add patch method
+    StudentEntity patchStudent(Long id, StudentDto dto);
+    StudentEntity getStudentById1(Long id);
 
 }

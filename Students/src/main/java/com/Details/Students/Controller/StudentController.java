@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -15,37 +16,47 @@ import com.Details.Students.Dto.StudentDto;
 import com.Details.Students.Service.StudentService;
 import com.Details.Students.entity.StudentEntity;
 
+import jakarta.validation.Valid;
+
 @RestController 
-@RequestMapping ("/api/students")
+@RequestMapping ("/api/students") 
 public class StudentController {
     private  final StudentService studentService;
     public  StudentController(StudentService studentService){
         this.studentService= studentService;
     }
     @PostMapping 
-    public StudentEntity addsStudent(@RequestBody  StudentDto dto){
+    //add @ valid annotation
+    public StudentEntity addsStudent(@Valid  @RequestBody  StudentDto dto){
         return studentService.addStudent(dto);
     }
-    @GetMapping
-    public List<StudentEntity> getAllStudents() {
-        return studentService.getAllStudents();
+    //add get one student details method
+    @GetMapping("/{id}")
+     public StudentEntity getStudentById(@PathVariable Long id) {
+    return studentService.getStudentById(id);
 }
+    //public List<StudentEntity> getAllStudents() {
+        //return studentService.getAllStudents();
+//}
     @PutMapping("/{id}")
     public StudentEntity updateStudent(
+        //add @valid annotation
         @PathVariable Long id,
-        @RequestBody StudentDto dto) {
-
-    return studentService.updateStudent(id, dto);
+        @Valid @RequestBody StudentDto dto) {
+            return studentService.updateStudent(id, dto);
 }
 @DeleteMapping("/{id}")
 public String deleteStudent(@PathVariable Long id) {
-
     studentService.deleteStudent(id);
-
     return "Student deleted successfully";
 }
+//ADD patch annotation 
+@PatchMapping("/{id}")
+public StudentEntity patchStudent(@PathVariable Long id,@RequestBody StudentDto dto) {
+    return studentService.patchStudent(id, dto);
 }
 
+}
 
 
 

@@ -1,48 +1,20 @@
 package com.Details.Students.Dto;
 
+import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.Setter;
+
+@Setter 
+@Getter 
+
 public class StudentDto {
     private Long id;
+// change spelling Department
+//add @NotBlank annotation
+@NotBlank (message = "student name cannot be empty")
     private  String name;
     private  String deparment;
-    private  int age;
-    private int mark;
+    private  Integer age;
+    private Integer mark;
     private String status;
-    public Long getId() {
-        return id;
-    }
-    public void setId(Long id) {
-        this.id = id;
-    }
-    public String getName() {
-        return name;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
-    public String getDeparment() {
-        return deparment;
-    }
-    public void setDeparment(String deparment) {
-        this.deparment = deparment;
-    }
-    public int getAge() {
-        return age;
-    }
-    public void setAge(int age) {
-        this.age = age;
-    }
-    public int getMark() {
-        return mark;
-    }
-    public void setMark(int mark) {
-        this.mark = mark;
-    }
-    public String getStatus() {
-        return status;
-    }
-    public void setStatus(String status) {
-        this.status = status;
-    }
-    
-
 }
