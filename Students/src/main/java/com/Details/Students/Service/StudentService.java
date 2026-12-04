@@ -6,16 +6,16 @@ import com.Details.Students.Dto.StudentDto;
 import com.Details.Students.entity.StudentEntity;
 
 public interface StudentService {
-    StudentEntity addStudent(StudentDto dto);
-
+        StudentEntity addStudent(StudentDto dto);
+            List<StudentEntity> getAllStudents();
+                StudentEntity updateStudent(String id, StudentDto dto);
+                void deleteStudent(String id);
+                //add get by id method
+                StudentEntity getStudentById(String id);
+                //add patch method
+                StudentEntity patchStudent(String id, StudentDto dto);
+               
+                
     
-    List<StudentEntity> getAllStudents();
-    StudentEntity updateStudent(Long id, StudentDto dto);
-    void deleteStudent(Long id);
-    //add get by id method
-    StudentEntity getStudentById(Long id);
-    //add patch method
-    StudentEntity patchStudent(Long id, StudentDto dto);
-    StudentEntity getStudentById1(Long id);
 
 }
