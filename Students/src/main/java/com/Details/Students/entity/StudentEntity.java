@@ -5,8 +5,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import lombok.Getter;
 import lombok.Setter;
-
-
+@Getter 
 @Setter
 @Document(collection = "details")
 public class StudentEntity {
@@ -15,16 +14,9 @@ public class StudentEntity {
     private String id;
 
     private String name;
-    private String deparment;
+    private String department;
     private int age;
     private int mark;
     private String status;
-    public void setName(String name2) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setName'");
-    }
-    public void setDepartment(String deparment) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setDepartment'");
-    }
+    
 }

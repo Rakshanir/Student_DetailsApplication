@@ -3,11 +3,11 @@ package com.Details.Students.Mapper;
 import com.Details.Students.Dto.StudentDto;
 import com.Details.Students.entity.StudentEntity;
 
-public class StudentMapper {
+public class DataMapperException {
     public static StudentEntity toEntity(StudentDto dto) {
         StudentEntity student = new StudentEntity();
         student.setName(dto.getName());
-        student.setDepartment(dto.getDeparment());
+        student.setDepartment(dto.getDepartment());
 
         if (dto.getAge() != null) {
             student.setAge(dto.getAge());
@@ -25,7 +25,7 @@ public class StudentMapper {
         StudentDto dto = new StudentDto();
         dto.setId(student.getId());
         dto.setName(student.getName());
-        dto.setDepartment(student.getDeparment());
+        dto.setDepartment(student.getDepartment());
         dto.setAge(student.getAge());
         dto.setMark(student.getMark());
         dto.setStatus(student.getStatus());

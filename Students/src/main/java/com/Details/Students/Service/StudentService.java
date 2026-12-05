@@ -7,7 +7,7 @@ import com.Details.Students.entity.StudentEntity;
 
 public interface StudentService {
         StudentEntity addStudent(StudentDto dto);
-            List<StudentEntity> getAllStudents();
+           List<StudentDto> getAllStudents();
                 StudentEntity updateStudent(String id, StudentDto dto);
                 void deleteStudent(String id);
                 //add get by id method

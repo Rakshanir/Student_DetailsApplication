@@ -38,27 +38,33 @@ public class StudentController {
 }
     //add get one student details method
     @GetMapping("/{id}")
-     public StudentEntity getStudentById(@PathVariable Long id) {
+     public StudentEntity getStudentById(@PathVariable String id) {
     return studentService.getStudentById(id);
 }
+    @GetMapping
+      public List<StudentDto> getAllStudents() {
+    return studentService.getAllStudents();
+}
+
     //public List<StudentEntity> getAllStudents() {
         //return studentService.getAllStudents();
 //}
+
     @PutMapping("/{id}")
     public StudentEntity updateStudent(
         //add @valid annotation
-        @PathVariable Long id,
+        @PathVariable String id,
         @Valid @RequestBody StudentDto dto) {
             return studentService.updateStudent(id, dto);
 }
 @DeleteMapping("/{id}")
-public String deleteStudent(@PathVariable Long id) {
+public String deleteStudent(@PathVariable String id) {
     studentService.deleteStudent(id);
     return "Student deleted successfully";
 }
 //ADD patch annotation 
 @PatchMapping("/{id}")
-public StudentEntity patchStudent(@PathVariable Long id,@RequestBody StudentDto dto) {
+public StudentEntity patchStudent(@PathVariable String id,@RequestBody StudentDto dto) {
     return studentService.patchStudent(id, dto);
 }
 

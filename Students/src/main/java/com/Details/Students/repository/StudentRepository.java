@@ -4,7 +4,6 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 
 import com.Details.Students.entity.StudentEntity;
 
-public interface StudentRepository
-        extends MongoRepository<StudentEntity, String> {
+public interface StudentRepository extends MongoRepository<StudentEntity, String> {
 
 }
