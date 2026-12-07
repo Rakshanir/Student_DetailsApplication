@@ -1,9 +1,0 @@
-package com.Details.Students.repository;
-
-import org.springframework.data.mongodb.repository.MongoRepository;
-
-import com.Details.Students.entity.StudentEntity;
-
-public interface StudentRepository extends MongoRepository<StudentEntity, String> {
-
-}
