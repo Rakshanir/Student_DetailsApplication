@@ -3,6 +3,7 @@ package com.Details.Students.Controller;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,7 +22,7 @@ import com.Details.Students.Mapper.DataMapperInter;
 import com.Details.Students.Response.ApiResponse;
 import com.Details.Students.Service.StudentService;
 import com.Details.Students.entity.StudentEntity;
-
+import org.springframework.lang.NonNull;
 import javax.validation.Valid;
 
 @RestController 
@@ -68,7 +69,7 @@ public class StudentController {
 }
     //add get one student details method
     @GetMapping("/{id}")
-     public StudentEntity getStudentById(@PathVariable String id) {
+     public StudentEntity getStudentById(@PathVariable @NonNull  String id) {
     return studentService.getStudentById(id);
 }
     @GetMapping
@@ -83,18 +84,18 @@ public class StudentController {
     @PutMapping("/{id}")
     public StudentEntity updateStudent(
         //add @valid annotation
-        @PathVariable String id,
+        @PathVariable @NonNull String id,
         @Valid @RequestBody StudentDto dto) {
             return studentService.updateStudent(id, dto);
 }
 @DeleteMapping("/{id}")
-public String deleteStudent(@PathVariable String id) {
+public String deleteStudent(@PathVariable @NonNull  String id) {
     studentService.deleteStudent(id);
     return "Student deleted successfully";
 }
 //ADD patch annotation 
 @PatchMapping("/{id}")
-public StudentEntity patchStudent(@PathVariable String id,@RequestBody StudentDto dto) {
+public StudentEntity patchStudent(@PathVariable @NonNull  String id,@RequestBody StudentDto dto) {
     return studentService.patchStudent(id, dto);
 }
 @GetMapping("/grouping")
@@ -129,6 +130,17 @@ public ResponseEntity<ApiResponse<Map<String, Double>>> getTotalFeesByDepartment
 
     return ResponseEntity.ok(response);
 }
+@GetMapping ("/page")
+public ResponseEntity<ApiResponse<Page<StudentDto>>> getStudentsWithPaginatioEntity(@RequestParam (defaultValue = "0")int page,
+  @RequestParam (defaultValue = "3")int size,
+  @RequestParam (defaultValue = "name")String sortBy,
+  @RequestParam (defaultValue = "asc")String direction){
+    Page<StudentDto>students=studentService.getStudentsWithPagination(page, size,sortBy,direction);
+    ApiResponse<Page<StudentDto>>response= new ApiResponse<>(
+        HttpStatus.OK.value(),"Students retrieved successfully",students,null);
+        return ResponseEntity.ok(response);
+  }
+
 
 }
 

@@ -10,4 +10,5 @@ public interface DataMapperInter {
     StudentDto toDto(StudentEntity entity);
 
     StudentEntity toEntity(StudentDto dto);
+
 }
